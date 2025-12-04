@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance Tracker</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f5f7fa;
+      color: #333;
+    }
+
+    /* Hero Section */
+    .hero {
+      background-image: url('finance-pic.jpg'); /* Replace with your finance image */
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+    }
+    .hero h1, .hero p, .hero a {
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      line-height: 1.5;
+    }
+
+    /* Sign-Up Button styled as link */
+    .signup-btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 14px 28px;
+      font-size: 18px;
+      font-weight: 600;
+      background: linear-gradient(135deg, #4CAF50, #2e7d32);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+    .signup-btn:hover {
+      background: linear-gradient(135deg, #45a049, #1b5e20);
+      transform: scale(1.05);
+    }
+
+    /* Intro Section */
+    .intro {
+      padding: 60px 20px;
+      text-align: center;
+      background: #ffffff;
+    }
+    .intro h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #2e7d32;
+    }
+    .intro p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+        padding: 0 20px;
+      }
+      .signup-btn {
+        font-size: 16px;
+        padding: 12px 20px;
+      }
+      .intro h2 {
+        font-size: 1.5rem;
+      }
+      .intro p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Take Control of Your Finances</h1>
+    <p>Track expenses, visualize spending, and achieve clarity with Finance Tracker.</p>
+    <!-- Link to setup.html -->
+    <a href="auth_setup.html" class="signup-btn">Sign Up Now</a>
+  </section>
+
+  <!-- Intro Section -->
+  <section class="intro">
+    <h2>Why Choose Finance Tracker?</h2>
+    <p>
+      Finance Tracker helps you understand your spending habits, set savings goals, and build financial confidence. 
+      With easy-to-use dashboards and clear insights, you’ll always know where your money goes.
+    </p>
+  </section>
+</body>
+</html>

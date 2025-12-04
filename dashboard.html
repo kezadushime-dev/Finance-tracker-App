@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Tracker - Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <span class="logo-text">Finance</span>
+                <span class="sub-text" id="user-account-name">Loading...</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <span class="material-icons">dashboard</span>
+                    Dashboard
+                </a>
+                <a href="transactions.html" class="nav-item">
+                    <span class="material-icons">list_alt</span>
+                    Transactions
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="material-icons">analytics</span>
+                    Analytics
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="material-icons">settings</span>
+                    Settings
+                </a>
+            </nav>
+
+            <div class="sign-out-section">
+                <a href="#" id="sign-out-link" class="nav-item sign-out">
+                    <span class="material-icons">logout</span>
+                    Sign Out
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="page-header">
+                <h1 id="welcome-message">Welcome back, User!</h1>
+                <p>Here is a summary of your financial activity.</p>
+            </header>
+
+            <section class="summary-grid">
+                <!-- Card 1: Total Balance -->
+                <div class="summary-card balance">
+                    <div class="card-header">
+                        <span class="material-icons">account_balance_wallet</span>
+                        Total Balance
+                    </div>
+                    <div class="card-value" id="total-balance">--</div>
+                    <small class="card-hint">Current amount across all accounts</small>
+                </div>
+                
+                <!-- Card 2: Income this month -->
+                <div class="summary-card income">
+                    <div class="card-header">
+                        <span class="material-icons">arrow_upward</span>
+                        Monthly Income
+                    </div>
+                    <div class="card-value" id="monthly-income">--</div>
+                    <small class="card-hint">Total income received this month</small>
+                </div>
+                
+                <!-- Card 3: Expenses this month -->
+                <div class="summary-card expense">
+                    <div class="card-header">
+                        <span class="material-icons">arrow_downward</span>
+                        Monthly Expenses
+                    </div>
+                    <div class="card-value" id="monthly-expense">--</div>
+                    <small class="card-hint">Total spending for the month</small>
+                </div>
+            </section>
+            
+            <div class="dashboard-body-flex">
+                <!-- Left Column: Transactions & Savings -->
+                <div class="left-column">
+                    
+                    <!-- Latest Transactions Section -->
+                    <section class="latest-transactions-card card">
+                        <h3>Latest Transactions</h3>
+                        <div id="latest-transactions-list" class="transaction-list">
+                            <p class="loading-message">Loading recent transactions...</p>
+                        </div>
+                        <a href="transactions.html" class="view-all-link">View All Transactions &rarr;</a>
+                        <button class="add-transaction-btn-dash" onclick="openModal('addTransactionModal')">
+                            <span class="material-icons">add_circle_outline</span> Add Transaction
+                        </button>
+                    </section>
+
+                    <!-- Savings Goal Section -->
+                    <section class="savings-card card">
+                        <h3>Savings Goal</h3>
+                        <div id="savings-goal-display">
+                            <p class="goal-name">Emergency Fund</p>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" id="savings-progress" style="width: 40%;"></div>
+                            </div>
+                            <div class="goal-info">
+                                <span id="current-saved">$400.00</span> / <span id="target-goal">$1,000.00</span>
+                            </div>
+                        </div>
+                        <button class="add-transaction-btn-dash" onclick="alert('Manage goals via Settings (Not yet implemented)')">
+                             Manage Goal
+                        </button>
+                    </section>
+                </div>
+
+                <!-- Right Column: AI Helper (New Feature) -->
+                <div class="right-column">
+                    <section class="ai-helper-card card">
+                        <h3><span class="material-icons">smart_toy</span> AI Financial Helper</h3>
+                        <div class="chat-window">
+                            <div id="chat-messages" class="chat-messages">
+                                <div class="chat-message bot-message">
+                                    Hello! I am your Finance Assistant. I can summarize your spending, suggest budgets, or answer general finance questions. Try asking: "What was my biggest expense last week?"
+                                </div>
+                            </div>
+                            <div class="chat-input-group">
+                                <input type="text" id="chat-input" placeholder="Ask your financial question..." required>
+                                <button id="chat-send-btn" class="chat-send-btn">
+                                    <span class="material-icons">send</span>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Adding/Editing Transaction (Shared component) -->
+    <div id="addTransactionModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('addTransactionModal')">&times;</span>
+            <h2 id="modal-title">Add New Transaction</h2>
+            <form id="transaction-form">
+                <input type="hidden" id="transaction-id">
+                
+                <label>Type</label>
+                <div class="type-selection">
+                    <button type="button" class="type-select-btn active" data-type="expense">Expense</button>
+                    <button type="button" class="type-select-btn" data-type="income">Income</button>
+                </div>
+
+                <label for="amount">Amount</label>
+                <input type="number" id="amount" step="0.01" min="0.01" required>
+
+                <label for="description">Description</label>
+                <input type="text" id="description" required>
+
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <!-- Options loaded by JS -->
+                </select>
+
+                <label for="date">Date</label>
+                <input type="date" id="date" required>
+
+                <button type="submit" class="auth-btn" id="save-transaction-btn">Save Transaction</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="dashboard.js"></script>
+</body>
+</html>

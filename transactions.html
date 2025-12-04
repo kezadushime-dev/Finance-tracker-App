@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Tracker - All Transactions</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="transactions.css"> <!-- Dedicated styles for this view -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <span class="logo-text">Finance</span>
+                <span class="sub-text" id="user-account-name-trans">Loading...</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="material-icons">dashboard</span>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-item active">
+                    <span class="material-icons">list_alt</span>
+                    Transactions
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="material-icons">analytics</span>
+                    Analytics
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="material-icons">settings</span>
+                    Settings
+                </a>
+            </nav>
+
+            <div class="sign-out-section">
+                <a href="#" id="sign-out-link-trans" class="nav-item sign-out">
+                    <span class="material-icons">logout</span>
+                    Sign Out
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Transactions Content -->
+        <main class="main-content">
+            <header class="page-header">
+                <h2>All Transactions</h2>
+                <p>View, filter, and manage all your financial records.</p>
+            </header>
+
+            <!-- Search and Filter Bar -->
+            <section class="transaction-controls card">
+                <div class="filter-group">
+                    <div class="search-input-group">
+                        <span class="material-icons search-icon">search</span>
+                        <input type="text" id="search-transactions" placeholder="Search description or category...">
+                    </div>
+                    
+                    <select id="category-filter" class="filter-dropdown">
+                        <option value="all">All Categories</option>
+                        <!-- Options filled by JS -->
+                    </select>
+                    
+                    <select id="type-filter" class="filter-dropdown">
+                        <option value="all">All Types</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="add-transaction-btn-dash" id="download-btn">
+                        <span class="material-icons">download</span> Download CSV
+                    </button>
+                    <button class="add-transaction-btn-dash" onclick="openModal('addTransactionModal')">
+                        <span class="material-icons">add_circle_outline</span> Add New
+                    </button>
+                </div>
+            </section>
+
+            <!-- Full Transaction List -->
+            <section class="full-transaction-list card">
+                <div class="transaction-header">
+                    <div class="col-description">Description</div>
+                    <div class="col-category">Category</div>
+                    <div class="col-amount">Amount</div>
+                    <div class="col-date">Date</div>
+                    <div class="col-actions">Actions</div>
+                </div>
+                <div id="transactions-container" class="transaction-list-body">
+                    <p class="loading-message">Loading all transactions...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Adding/Editing Transaction (Reusing Modal from Dashboard) -->
+    <div id="addTransactionModal" class="modal">
+        <!-- The modal structure is fully contained in dashboard.html, 
+             but we replicate it here for stand-alone running if needed, 
+             or rely on it being included via the environment. 
+             For this single file scenario, we use the basic modal shell 
+             and rely on transactions.js for the logic. -->
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('addTransactionModal')">&times;</span>
+            <h2 id="modal-title">Add/Edit Transaction</h2>
+            <form id="transaction-form-trans">
+                <input type="hidden" id="transaction-id-trans">
+                
+                <label>Type</label>
+                <div class="type-selection">
+                    <button type="button" class="type-select-btn active" data-type="expense">Expense</button>
+                    <button type="button" class="type-select-btn" data-type="income">Income</button>
+                </div>
+
+                <label for="amount-trans">Amount</label>
+                <input type="number" id="amount-trans" step="0.01" min="0.01" required>
+
+                <label for="description-trans">Description</label>
+                <input type="text" id="description-trans" required>
+
+                <label for="category-trans">Category</label>
+                <select id="category-trans" required>
+                    <!-- Options loaded by JS -->
+                </select>
+
+                <label for="date-trans">Date</label>
+                <input type="date" id="date-trans" required>
+
+                <button type="submit" class="auth-btn" id="save-transaction-btn-trans">Save Transaction</button>
+                <button type="button" class="auth-btn delete-btn" id="delete-transaction-btn" style="background-color: var(--expense-color); margin-top: 10px;">Delete Transaction</button>
+            </form>
+        </div>
+    </div>
+
+
+    <script type="module" src="transactions.js"></script>
+</body>
+</html>
